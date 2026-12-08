@@ -1,0 +1,13 @@
+# Entornos virtuales y librerías pesadas
+.venv/
+venv/
+node_modules/
+
+# Archivos compilados y temporales
+__pycache__/
+*.pyc
+dist/
+.DS_Store
+
+# Variables de entorno secretas
+.env

@@ -1,0 +1,70 @@
+CREATE DATABASE IF NOT EXISTS dif_familiar
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+USE dif_familiar;
+
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(120) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    full_name VARCHAR(160) NOT NULL,
+    role VARCHAR(80) NOT NULL DEFAULT 'Administracion',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+    token_hash CHAR(64) PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    expires_at VARCHAR(40) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS people (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(180) NOT NULL,
+    phone VARCHAR(40) NOT NULL DEFAULT '',
+    email VARCHAR(180) NOT NULL DEFAULT '',
+    municipality VARCHAR(120) NOT NULL,
+    notes TEXT NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS professionals (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(180) NOT NULL,
+    position VARCHAR(160) NOT NULL,
+    email VARCHAR(180) NOT NULL DEFAULT '',
+    phone VARCHAR(40) NOT NULL DEFAULT '',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS cases (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    person_id BIGINT NOT NULL,
+    assigned_to_id BIGINT NULL,
+    title VARCHAR(240) NOT NULL,
+    case_type VARCHAR(100) NOT NULL,
+    status VARCHAR(40) NOT NULL DEFAULT 'En valoracion',
+    priority VARCHAR(20) NOT NULL DEFAULT 'Media',
+    opened_at DATE NOT NULL,
+    next_action VARCHAR(10) NOT NULL DEFAULT '',
+    summary TEXT NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (person_id) REFERENCES people(id) ON DELETE RESTRICT,
+    FOREIGN KEY (assigned_to_id) REFERENCES professionals(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS appointments (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    case_id BIGINT NULL,
+    person_id BIGINT NOT NULL,
+    professional_id BIGINT NOT NULL,
+    start_at DATETIME NOT NULL,
+    appointment_type VARCHAR(100) NOT NULL,
+    status VARCHAR(40) NOT NULL DEFAULT 'Programada',
+    notes TEXT NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (case_id) REFERENCES cases(id) ON DELETE SET NULL,
+    FOREIGN KEY (person_id) REFERENCES people(id) ON DELETE RESTRICT,
+    FOREIGN KEY (professional_id) REFERENCES professionals(id) ON DELETE RESTRICT
+);
