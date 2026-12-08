@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || "https://sistema-dif-uj1x.onrender.com/api";
+const API_URL = import.meta.env.VITE_API_URL || "/api";
 
 export async function apiRequest(path, options = {}) {
   const token = localStorage.getItem("dif_session");

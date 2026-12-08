@@ -7936,7 +7936,7 @@ const hd = Oe("Users", [
 const Hc = Oe("X", [
   ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
   ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
-]), wm = "https://sistema-dif-uj1x.onrender.com/api";
+]), wm = "/api";
 async function ln(i, s = {}) {
   const a = localStorage.getItem("dif_session"), c = await fetch(`${wm}${i}`, {
     ...s,
